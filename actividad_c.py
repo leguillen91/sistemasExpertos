@@ -37,13 +37,28 @@ def main(page: ft.Page):
                 ], width=60, alignment=ft.MainAxisAlignment.SPACE_BETWEEN, horizontal_alignment=ft.CrossAxisAlignment.START),               
                 ft.Column(controls=[
                     ft.ResponsiveRow(controls=[
-                        ft.Container(content=ft.Column(), col=8, border_radius=20, bgcolor=ft.Colors.AMBER),
-                        ft.Container(content=ft.Column(), col=4, border_radius=20, bgcolor=ft.Colors.RED),
+                        ft.Container(content=ft.Column(
+                            #Contenido primer container fila superior
+
+                        ), col=8, border_radius=20, bgcolor=ft.Colors.AMBER),#cambiar background de los containers segun sea necesario
+                        ft.Container(content=ft.Column(
+                            #Contenido segundo container fila superior
+                            
+                        ), col=4, border_radius=20, bgcolor=ft.Colors.RED),#cambiar background de los containers segun sea necesario
                     ], expand=True),
                     ft.ResponsiveRow(controls=[
-                        ft.Container(content=ft.Column(), col=6, border_radius=20, bgcolor=ft.Colors.BLACK),
-                        ft.Container(content=ft.Column(), col=3, border_radius=20, bgcolor=ft.Colors.PURPLE),
-                        ft.Container(content=ft.Column(), col=3, border_radius=20, bgcolor=ft.Colors.YELLOW),
+                        ft.Container(content=ft.Column(
+                            #Contenido primer container fila inferior
+                            
+                        ), col=6, border_radius=20, bgcolor=ft.Colors.BLACK),#cambiar background de los containers segun sea necesario
+                        ft.Container(content=ft.Column(
+                            #Contenido segundo container fila inferior
+                            
+                        ), col=3, border_radius=20, bgcolor=ft.Colors.PURPLE),#cambiar background de los containers segun sea necesario
+                        ft.Container(content=ft.Column(
+                            #Contenido tercer container fila inferior
+                            
+                        ), col=3, border_radius=20, bgcolor=ft.Colors.YELLOW), #cambiar background de los containers segun sea necesario
                     ], expand=True),
                 ], expand=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER)
             ],
