@@ -343,52 +343,64 @@ def main(page: ft.Page):
                                 ft.Container(
                                     content=ft.Column(
                                         controls=[
-                                            ft.Row([
-                                                ft.Text("Speakers", size=14, weight=ft.FontWeight.BOLD, color="white"),
-                                                ft.Icon(ft.Icons.CIRCLE, size=8, color="white"),
-                                            ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
-                                            ft.Text("Room", size=11, color="white70"),
-                                            ft.Container(height=5),
-                                            ft.CircleAvatar(
-                                                foreground_image_src="https://i.pravatar.cc/100",
-                                                radius=30,
-                                            ),
-                                            ft.Container(height=5),
-                                            (now_playing := ft.Text("Now Playing: 🎵 Song 1", color="white70", size=11)),
-                                            ft.Row(
-                                                [
-                                                    ft.IconButton(
-                                                        icon=ft.Icons.SKIP_PREVIOUS_ROUNDED,
-                                                        icon_color="white",
-                                                        icon_size=20,
-                                                        on_click=prev_song,
-                                                    ),
-                                                    (play_button := ft.IconButton(
-                                                        icon=ft.Icons.PLAY_ARROW_ROUNDED,
-                                                        icon_color="white",
-                                                        icon_size=24,
-                                                        on_click=toggle_play,
-                                                    )),
-                                                    ft.IconButton(
-                                                        icon=ft.Icons.SKIP_NEXT_ROUNDED,
-                                                        icon_color="white",
-                                                        icon_size=20,
-                                                        on_click=next_song,
-                                                    ),
-                                                ],
-                                                alignment=ft.MainAxisAlignment.CENTER,
-                                            ),
-                                        ],
-                                        alignment=ft.MainAxisAlignment.CENTER,
-                                        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                                        spacing=3,
-                                    ),
-                                    bgcolor="#828185",
-                                    border_radius=20,
-                                    padding=15,
-                                    expand=1,
-                                    height=350,
-                                ),
+            ft.Row([
+                ft.Text("Speakers", size=16, weight=ft.FontWeight.BOLD, color="#2D3142"),
+                ft.Switch(value=True, active_color="#2D3142"),  # Switch en la esquina superior derecha
+            ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+            ft.Text("Playing", size=12, color="#6B7280"),
+            ft.Container(height=10),
+            ft.Stack(
+                controls=[
+                    ft.CircleAvatar(
+                        foreground_image_src="https://i.pravatar.cc/100",
+                        radius=60,
+                    ),
+                    ft.Container(
+                        content=ft.Row([
+                            ft.Text("0:36", size=11, color="#2D3142"),
+                            ft.Text("2:27", size=11, color="#2D3142"),
+                        ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+                        alignment=ft.alignment.top_center,
+                        padding=ft.padding.only(top=10, left=20, right=20),
+                    ),
+                ],
+                alignment=ft.alignment.center,
+            ),
+            ft.Container(height=10),
+            ft.Row(
+                [
+                    ft.IconButton(
+                        icon=ft.Icons.SKIP_PREVIOUS_ROUNDED,
+                        icon_color="#2D3142",
+                        icon_size=24,
+                        on_click=prev_song,
+                    ),
+                    (play_button := ft.IconButton(
+                        icon=ft.Icons.PLAY_ARROW_ROUNDED,
+                        icon_color="#2D3142",
+                        icon_size=32,
+                        on_click=toggle_play,
+                    )),
+                    ft.IconButton(
+                        icon=ft.Icons.SKIP_NEXT_ROUNDED,
+                        icon_color="#2D3142",
+                        icon_size=24,
+                        on_click=next_song,
+                    ),
+                ],
+                alignment=ft.MainAxisAlignment.CENTER,
+            ),
+        ],
+        alignment=ft.MainAxisAlignment.CENTER,
+        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        spacing=8,
+    ),
+    bgcolor="#F3F4F6",
+    border_radius=20,
+    padding=20,
+    expand=1,
+    height=350,
+),
                             ],
                             spacing=15,
                         ),
