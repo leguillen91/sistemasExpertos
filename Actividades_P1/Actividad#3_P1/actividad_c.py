@@ -1,6 +1,7 @@
 #ACTIVIDAD 3 Interface en Flet usando Cards
 import flet as ft
 
+
 def main(page: ft.Page):
     page.scroll = ft.ScrollMode.AUTO
     page.theme_mode = ft.ThemeMode.LIGHT
@@ -12,10 +13,14 @@ def main(page: ft.Page):
     page.window.min_width = 1200
     page.update()
 
-    # Referencias para controles interactivos
+    
     is_playing = False
     light_on = True
-    
+    light_icon = ft.Icon(
+    ft.Icons.LIGHTBULB_ROUNDED,
+    size=110,
+    color="#FFD700"
+)
     def toggle_play(e):
         nonlocal is_playing
         is_playing = not is_playing
@@ -291,7 +296,7 @@ def main(page: ft.Page):
                                 ],
                                 expand=True,  # Asegura que el Stack llene el contenedor
                             ),
-                                                        border_radius=20,
+                            border_radius=20,
                             clip_behavior=ft.ClipBehavior.HARD_EDGE,
                             expand=2,
                             padding=0,
@@ -304,33 +309,53 @@ def main(page: ft.Page):
                                     content=ft.Column(
                                         controls=[
                                             ft.Row([
-                                                ft.Text("Living Room", size=14, weight=ft.FontWeight.BOLD, color="white"),
-                                                (light_switch := ft.Switch(
-                                                    value=True,
-                                                    active_color="#FFFFFF",
-                                                    on_change=toggle_light,
-                                                )),
-                                            ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
-                                            ft.Text("Smart Lamp", size=11, color="#E5E7EB"),
-                                            ft.Container(height=5),
-                                            (light_icon := ft.Icon(
-                                                ft.Icons.LIGHTBULB_ROUNDED,
-                                                size=60,
-                                                color="#FFFFFF"
-                                            )),
-                                            (light_slider := ft.Slider(
-                                            min=0,
-                                            max=100,
-                                            value=70,
-                                            active_color="#FFFFFF",
-                                            inactive_color="#374151",
-                                            on_change=change_light,
-                                            )),
-                                            ft.Container(height=5),
-                                            (light_label := ft.Text("Brightness: 70%", color="white", size=12)),
-                                        ],
-                                        alignment=ft.MainAxisAlignment.CENTER,
-                                        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                ft.Text("Living room", size=16, weight=ft.FontWeight.BOLD, color="white"),
+                (light_switch := ft.Switch(
+                    value=True,
+                    active_color="#FFFFFF",
+                    on_change=toggle_light,
+                )),
+            ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+            # Foco grande centrado
+            ft.Container(
+                content=ft.Icon(
+                    ft.Icons.LIGHTBULB_ROUNDED,
+                    size=110,
+                    color=light_icon.color if light_on else "#9CA3AF"
+                ),
+                alignment=ft.alignment.center,
+                padding=ft.padding.only(top=10, bottom=10),
+            ),
+            # Sección inferior: nombre y slider
+            ft.Container(
+                bgcolor="rgba(255,255,255,0.08)",
+                border_radius=15,
+                padding=10,
+                content=ft.Column([
+                    ft.Row([
+                        ft.Text("Smart Lamp", size=12, color="#E5E7EB"),
+                        ft.Text("3 devices", size=10, color="#E5E7EB"),
+                        # Puedes agregar más detalles aquí si lo deseas
+                    ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+                    ft.Row([
+                        ft.Icon(ft.Icons.LIGHTBULB_ROUNDED, color="#E5E7EB", size=20),
+                        (light_slider := ft.Slider(
+                            min=0,
+                            max=100,
+                            value=70,
+                            active_color="#FFFFFF",
+                            inactive_color="#374151",
+                            on_change=change_light,
+                            width=140,
+                        )),
+                        (light_label := ft.Text("70%", color="white", size=13)),
+                    ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN),
+                ], spacing=8)
+            ),
+        ],
+        alignment=ft.MainAxisAlignment.START,
+        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        spacing=10,
                                     ),
                                     bgcolor="#6B7280",
                                     border_radius=20,
